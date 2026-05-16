@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT Crypto_boysss</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+        }
+        .crypto-card {
+            transition: all 0.3s ease;
+        }
+        .crypto-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .header-gradient {
+            background: linear-gradient(to right, #f7931a, #627eea, #26a17b);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white">
+    <div class="max-w-4xl mx-auto px-4 py-12">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center gap-3 bg-slate-900 px-6 py-3 rounded-2xl mb-6 border border-slate-700">
+                <i class="fas fa-bolt text-yellow-400 text-3xl"></i>
+                <h1 class="text-4xl font-bold tracking-tight">PAYMENT <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-blue-400">Crypto_boysss</span></h1>
+            </div>
+            <p class="text-slate-400 text-lg">Kirim pembayaran cryptocurrency dengan cepat & aman</p>
+        </div>
+
+        <!-- Notification -->
+        <div class="bg-emerald-500/10 border border-emerald-500 text-emerald-400 px-6 py-4 rounded-2xl mb-10 flex items-center gap-3">
+            <i class="fas fa-info-circle"></i>
+            <p>Silakan kirim nominal sesuai pesanan ke alamat di bawah ini. Setelah transfer, konfirmasi via WhatsApp/Telegram/DM.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Bitcoin -->
+            <div class="crypto-card bg-slate-900 border border-slate-700 rounded-3xl p-6">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 bg-orange-500 rounded-2xl flex items-center justify-center text-3xl">₿</div>
+                    <div>
+                        <h2 class="text-2xl font-semibold">Bitcoin (BTC)</h2>
+                        <p class="text-slate-400 text-sm">Network: Bitcoin</p>
+                    </div>
+                </div>
+                
+                <div class="bg-black p-4 rounded-2xl mb-6 flex justify-center" id="qrcode-btc"></div>
+                
+                <div class="bg-slate-800 rounded-2xl p-4 mb-4">
+                    <p class="text-xs text-slate-400 mb-1">ALAMAT BITCOIN</p>
+                    <div class="flex items-center gap-2">
+                        <code id="addr-btc" class="font-mono text-sm break-all flex-1 text-yellow-300">bc1p4703uqfyuk2wp3nt3xkjwwz83wugrmcva4n0l2929ucs9wzzq6hszk65ng</code>
+                        <button onclick="copyAddress('addr-btc')" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ethereum / USDT -->
+            <div class="crypto-card bg-slate-900 border border-slate-700 rounded-3xl p-6">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center text-3xl">⟠</div>
+                    <div>
+                        <h2 class="text-2xl font-semibold">Ethereum & USDT</h2>
+                        <p class="text-slate-400 text-sm">Network: ERC20 / BEP20</p>
+                    </div>
+                </div>
+                
+                <div class="bg-black p-4 rounded-2xl mb-6 flex justify-center" id="qrcode-eth"></div>
+                
+                <div class="bg-slate-800 rounded-2xl p-4 mb-4">
+                    <p class="text-xs text-slate-400 mb-1">ALAMAT ETHEREUM / BEP20</p>
+                    <div class="flex items-center gap-2">
+                        <code id="addr-eth" class="font-mono text-sm break-all flex-1 text-blue-300">0x5ce1c44639C867D6Cb5BE4e83D268a8f092fb9f5</code>
+                        <button onclick="copyAddress('addr-eth')" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solana -->
+            <div class="crypto-card bg-slate-900 border border-slate-700 rounded-3xl p-6">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 bg-purple-600 rounded-2xl flex items-center justify-center text-2xl font-bold">◎</div>
+                    <div>
+                        <h2 class="text-2xl font-semibold">Solana (SOL)</h2>
+                        <p class="text-slate-400 text-sm">Network: Solana</p>
+                    </div>
+                </div>
+                
+                <div class="bg-black p-4 rounded-2xl mb-6 flex justify-center" id="qrcode-sol"></div>
+                
+                <div class="bg-slate-800 rounded-2xl p-4 mb-4">
+                    <p class="text-xs text-slate-400 mb-1">ALAMAT SOLANA</p>
+                    <div class="flex items-center gap-2">
+                        <code id="addr-sol" class="font-mono text-sm break-all flex-1 text-purple-300">87vi94ru8rusMHdFacaktb5i6Ppabofzw11eJxjKwMT1</code>
+                        <button onclick="copyAddress('addr-sol')" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BNB Chain -->
+            <div class="crypto-card bg-slate-900 border border-slate-700 rounded-3xl p-6">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 bg-yellow-500 rounded-2xl flex items-center justify-center text-3xl">BNB</div>
+                    <div>
+                        <h2 class="text-2xl font-semibold">BNB Chain</h2>
+                        <p class="text-slate-400 text-sm">Network: BNB Smart Chain</p>
+                    </div>
+                </div>
+                
+                <div class="bg-black p-4 rounded-2xl mb-6 flex justify-center" id="qrcode-bnb"></div>
+                
+                <div class="bg-slate-800 rounded-2xl p-4 mb-4">
+                    <p class="text-xs text-slate-400 mb-1">ALAMAT BNB CHAIN</p>
+                    <div class="flex items-center gap-2">
+                        <code id="addr-bnb" class="font-mono text-sm break-all flex-1 text-yellow-300">0x5ce1c44639C867D6Cb5BE4e83D268a8f092fb9f5</code>
+                        <button onclick="copyAddress('addr-bnb')" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-16 text-slate-500 text-sm">
+            <p>💎 Crypto_boysss Payment Gateway</p>
+            <p class="mt-2">Terima kasih telah bertransaksi dengan kami ✨</p>
+        </div>
+    </div>
+
+    <script>
+        function copyAddress(id) {
+            const element = document.getElementById(id);
+            const text = element.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const original = element.parentElement.innerHTML;
+                element.parentElement.querySelector('button').innerHTML = `<i class="fas fa-check text-green-400"></i>`;
+                
+                setTimeout(() => {
+                    location.reload();
+                }, 1500);
+            });
+        }
+
+        // Generate QR Codes
+        window.onload = function() {
+            // Bitcoin
+            new QRCode(document.getElementById("qrcode-btc"), {
+                text: "bc1p4703uqfyuk2wp3nt3xkjwwz83wugrmcva4n0l2929ucs9wzzq6hszk65ng",
+                width: 220,
+                height: 220,
+                colorDark: "#f7931a",
+                colorLight: "#000000",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            // Ethereum
+            new QRCode(document.getElementById("qrcode-eth"), {
+                text: "0x5ce1c44639C867D6Cb5BE4e83D268a8f092fb9f5",
+                width: 220,
+                height: 220,
+                colorDark: "#627eea",
+                colorLight: "#000000",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            // Solana
+            new QRCode(document.getElementById("qrcode-sol"), {
+                text: "87vi94ru8rusMHdFacaktb5i6Ppabofzw11eJxjKwMT1",
+                width: 220,
+                height: 220,
+                colorDark: "#9945ff",
+                colorLight: "#000000",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            // BNB
+            new QRCode(document.getElementById("qrcode-bnb"), {
+                text: "0x5ce1c44639C867D6Cb5BE4e83D268a8f092fb9f5",
+                width: 220,
+                height: 220,
+                colorDark: "#f3ba2f",
+                colorLight: "#000000",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+    </script>
+</body>
+</html>
